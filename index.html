@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>महाकाल पान दरबार | Mahakal Pan Darbar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0c;
+            color: #e8e6e3;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 2px solid #D4AF37;
+            margin-bottom: 30px;
+        }
+
+        .shop-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #D4AF37;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #4CAF50;
+            margin-top: 10px;
+        }
+
+        .contact {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .contact a {
+            color: #D4AF37;
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid #D4AF37;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .contact a:hover {
+            background: #D4AF37;
+            color: #0a0a0c;
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            background: #1a1a1e;
+            border: 1px solid #D4AF37;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .search-box input::placeholder {
+            color: #888;
+        }
+
+        /* Category Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .tab.active, .tab:hover {
+            background: #D4AF37;
+            color: #0a0a0c;
+        }
+
+        /* Menu List - Simple */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 14px 12px;
+            border-bottom: 1px dashed #333;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            padding-left: 20px;
+        }
+
+        .item-name {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .item-name span {
+            font-size: 0.8rem;
+            color: #aaa;
+            font-weight: normal;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #D4AF37;
+        }
+
+        /* Modal for Image */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+            border: 3px solid #D4AF37;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #D4AF37;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 99;
+        }
+
+        .wa-float a {
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .shop-name { font-size: 1.8rem; }
+            .item-name { font-size: 0.85rem; }
+            .tab { font-size: 12px; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="shop-name">महाकाल पान दरबार</div>
+        <div class="shop-name" style="font-size: 1.2rem; color: #aaa;">Mahakal Pan Darbar</div>
+        <div class="tagline">"खाता का नेता...!"</div>
+        <div class="contact">
+            <a href="tel:+919372092960">📞 Call Now</a>
+            <a href="https://wa.me/919372092960" target="_blank">💬 WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 पान खोजें... Search pan...">
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all">✨ सभी | All</button>
+        <button class="tab" data-cat="chocolate">🍫 चॉकलेट पान</button>
+        <button class="tab" data-cat="chutney">🌿 चटणी पान</button>
+        <button class="tab" data-cat="special">👑 स्पेशल पान</button>
+        <button class="tab" data-cat="mahakal">🕉️ महाकाल स्पेशल</button>
+        <button class="tab" data-cat="masala">🔥 मसाला पान</button>
+    </div>
+
+    <!-- Menu will be injected here -->
+    <div id="menuContainer"></div>
+
+    <div class="footer">
+        <p>📍 उज्जैन, महाकाल मंदिर के पास</p>
+        <p>📞 +91 93720 92960</p>
+        <p>© 2026 महाकाल पान दरबार | स्वाद का राजा</p>
+    </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+    <a href="https://wa.me/919372092960" target="_blank">💬</a>
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal()">✕</button>
+        <img id="modalImage" src="" alt="Pan Image">
+    </div>
+</div>
+
+<script>
+    // ============ MENU DATA ============
+    // Image path format: img/chocolate_pan.jpg (underscore use kiya hai)
+    const menuData = [
+        // चॉकलेट पान | Chocolate Pan
+        { cat: "chocolate", nameMar: "चॉकलेट पान", nameEng: "Chocolate Pan", price: 30, img: "chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "पायनॅपल चॉकलेट पान", nameEng: "Pineapple Chocolate Pan", price: 30, img: "pineapple_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "ऑरेंज चॉकलेट पान", nameEng: "Orange Chocolate Pan", price: 30, img: "orange_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "स्ट्रॉबेरी चॉकलेट पान", nameEng: "Strawberry Chocolate Pan", price: 30, img: "strawberry_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "ब्ल्यू बेरी चॉकलेट पान", nameEng: "Blue Berry Chocolate Pan", price: 40, img: "blueberry_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "ड्रायफ्रूट चॉकलेट पान", nameEng: "Dryfruit Chocolate Pan", price: 50, img: "dryfruit_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "दिलखुश चॉकलेट पान", nameEng: "Dilkhush Chocolate Pan", price: 40, img: "dilkhush_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "बटरस्कॉच चॉकलेट पान", nameEng: "Butterscotch Chocolate Pan", price: 50, img: "butterscotch_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "लिची चॉकलेट पान", nameEng: "Litchi Chocolate Pan", price: 50, img: "litchi_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "कोकोनट चॉकलेट पान", nameEng: "Coconut Chocolate Pan", price: 50, img: "coconut_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "पिस्ता चॉकलेट पान", nameEng: "Pista Chocolate Pan", price: 50, img: "pista_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "पिस्ता ड्रायफ्रूट चॉकलेट पान", nameEng: "Pista Dryfruit Chocolate Pan", price: 60, img: "pista_dryfruit_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "ब्लॅक करंट चॉकलेट पान", nameEng: "Black Currant Chocolate Pan", price: 50, img: "black_currant_chocolate_pan.jpg" },
+        { cat: "chocolate", nameMar: "स्पेशल चॉकलेट पान", nameEng: "Special Chocolate Pan", price: 40, img: "special_chocolate_pan.jpg" },
+        
+        // चटणी पान | Chutney Pan
+        { cat: "chutney", nameMar: "रामप्यारी चटणी पान", nameEng: "Ram Pyari Chutney Pan", price: 30, img: "rampyari_chutney_pan.jpg" },
+        { cat: "chutney", nameMar: "नवरत्न चटणी पान", nameEng: "Navratna Chutney Pan", price: 30, img: "navratna_chutney_pan.jpg" },
+        { cat: "chutney", nameMar: "चटणी खुशबू पान", nameEng: "Chutney Khushbu Pan", price: 20, img: "chutney_khushbu_pan.jpg" },
+        
+        // स्पेशल पान | Special Pan
+        { cat: "special", nameMar: "मालगाव स्पेशल पान", nameEng: "Malgaon Special Pan", price: 30, img: "malgaon_special_pan.jpg" },
+        { cat: "special", nameMar: "स्पेशल स्वीट पान", nameEng: "Special Sweet Pan", price: 30, img: "special_sweet_pan.jpg" },
+        { cat: "special", nameMar: "बादशाही पान", nameEng: "Badshahi Pan", price: 30, img: "badshahi_pan.jpg" },
+        { cat: "special", nameMar: "नवरत्न बादशाही पान", nameEng: "Navratna Badshahi Pan", price: 30, img: "navratna_badshahi_pan.jpg" },
+        { cat: "special", nameMar: "१२०-३०० पान", nameEng: "120-300 Pan", price: 30, img: "120_300_pan.jpg" },
+        { cat: "special", nameMar: "१६० पान", nameEng: "160 Pan", price: 30, img: "160_pan.jpg" },
+        
+        // महाकाल स्पेशल | Mahakal Special
+        { cat: "mahakal", nameMar: "महाकाल धमाका", nameEng: "Mahakal Dhamaka", price: 70, img: "mahakal_dhamaka.jpg" },
+        { cat: "mahakal", nameMar: "महाकाल स्पेशल गुलकंद (फुल)", nameEng: "Mahakal Special Gulcand Full", price: 60, img: "mahakal_gulcand_full.jpg" },
+        { cat: "mahakal", nameMar: "महाकाल स्पेशल गुलकंद (कट)", nameEng: "Mahakal Special Gulcand Cut", price: 30, img: "mahakal_gulcand_cut.jpg" },
+        { cat: "mahakal", nameMar: "महाकाल फुलचंद (फुल)", nameEng: "Mahakal Fulchand Full", price: 40, img: "mahakal_fulchand_full.jpg" },
+        { cat: "mahakal", nameMar: "महाकाल फुलचंद (कट)", nameEng: "Mahakal Fulchand Cut", price: 20, img: "mahakal_fulchand_cut.jpg" },
+        
+        // मसाला पान | Masala Pan
+        { cat: "masala", nameMar: "महाकाल स्पेशल पान", nameEng: "Mahakal Special Pan", price: 30, img: "mahakal_special_pan.jpg" },
+        { cat: "masala", nameMar: "मसाला पान", nameEng: "Masala Pan", price: 25, img: "masala_pan.jpg" },
+        { cat: "masala", nameMar: "पायनॅपल मसाला", nameEng: "Pineapple Masala", price: 30, img: "pineapple_masala.jpg" },
+        { cat: "masala", nameMar: "स्ट्रॉबेरी मसाला", nameEng: "Strawberry Masala", price: 30, img: "strawberry_masala.jpg" },
+        { cat: "masala", nameMar: "अॅपल मसाला", nameEng: "Apple Masala", price: 30, img: "apple_masala.jpg" },
+        { cat: "masala", nameMar: "मॅंगो मसाला", nameEng: "Mango Masala", price: 30, img: "mango_masala.jpg" },
+        { cat: "masala", nameMar: "ऑरेंज मसाला", nameEng: "Orange Masala", price: 30, img: "orange_masala.jpg" },
+        { cat: "masala", nameMar: "ब्ल्यू बेरी मसाला", nameEng: "Blue Berry Masala", price: 30, img: "blueberry_masala.jpg" },
+        { cat: "masala", nameMar: "खस मसाला", nameEng: "Khas Masala", price: 30, img: "khas_masala.jpg" },
+        { cat: "masala", nameMar: "कस्तुरी मसाला", nameEng: "Kasturi Masala", price: 50, img: "kasturi_masala.jpg" },
+        { cat: "masala", nameMar: "ड्रायफ्रूट मसाला", nameEng: "Dryfruit Masala", price: 50, img: "dryfruit_masala.jpg" },
+        { cat: "masala", nameMar: "मेंथॉल मसाला", nameEng: "Menthol Masala", price: 40, img: "menthol_masala.jpg" },
+        { cat: "masala", nameMar: "रजनीगंधा मसाला", nameEng: "Rajnigandha Masala", price: 40, img: "rajnigandha_masala.jpg" },
+        { cat: "masala", nameMar: "खर्रा मसाला", nameEng: "Kharra Masala", price: 30, img: "kharra_masala.jpg" },
+        { cat: "masala", nameMar: "व्होर्टिलीन मसाला", nameEng: "Vortilin Masala", price: 30, img: "vortilin_masala.jpg" },
+        { cat: "masala", nameMar: "ब्लॅक करंट मसाला", nameEng: "Black Currant Masala", price: 30, img: "black_currant_masala.jpg" },
+        { cat: "masala", nameMar: "रजनीगंधा स्पेशल मसाला", nameEng: "Rajnigandha Special Masala", price: 30, img: "rajnigandha_special_masala.jpg" },
+        { cat: "masala", nameMar: "काळा खट्टा मसाला", nameEng: "Kala Khatta Masala", price: 30, img: "kala_khatta_masala.jpg" },
+        { cat: "masala", nameMar: "कच्ची कैरी मसाला", nameEng: "Kacchi Kairi Masala", price: 30, img: "kacchi_kairi_masala.jpg" },
+        { cat: "masala", nameMar: "चंदन मसाला", nameEng: "Chandan Masala", price: 30, img: "chandan_masala.jpg" },
+        { cat: "masala", nameMar: "मिक्स फ्रूट मसाला", nameEng: "Mix Fruit Masala", price: 30, img: "mix_fruit_masala.jpg" },
+        { cat: "masala", nameMar: "फायर पान मसाला", nameEng: "Fire Pan Masala", price: 50, img: "fire_pan_masala.jpg" },
+        { cat: "masala", nameMar: "आईस ब्लास्ट मसाला", nameEng: "Ice Blast Masala", price: 50, img: "ice_blast_masala.jpg" }
+    ];
+
+    let currentCategory = "all";
+    let searchText = "";
+
+    // Function to render menu
+    function renderMenu() {
+        const container = document.getElementById("menuContainer");
+        
+        let filtered = menuData.filter(item => {
+            // Category filter
+            if (currentCategory !== "all" && item.cat !== currentCategory) return false;
+            // Search filter
+            if (searchText) {
+                const matchText = (item.nameMar + item.nameEng).toLowerCase();
+                if (!matchText.includes(searchText.toLowerCase())) return false;
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="no-results">❌ कोई पान नहीं मिला | No item found</div>';
+            return;
+        }
+
+        let html = '';
+        filtered.forEach(item => {
+            html += `
+                <div class="menu-item" onclick="openImage('${item.img}', '${item.nameMar}')">
+                    <div class="item-name">
+                        ${item.nameMar} <span>| ${item.nameEng}</span>
+                    </div>
+                    <div class="item-price">₹${item.price}</div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    }
+
+    // Function to open image modal
+    function openImage(imgFile, itemName) {
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImage");
+        const imagePath = `img/${imgFile}`;
+        
+        modalImg.src = imagePath;
+        modalImg.alt = itemName;
+        
+        // Agar image load na ho to fallback
+        modalImg.onerror = function() {
+            this.src = `https://placehold.co/600x500/1a1a1e/D4AF37?text=${encodeURIComponent(itemName)}`;
+        };
+        
+        modal.classList.add("active");
+    }
+
+    // Close modal function
+    function closeModal() {
+        const modal = document.getElementById("imageModal");
+        modal.classList.remove("active");
+    }
+
+    // Close modal on escape key
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            closeModal();
+        }
+    });
+
+    // Click outside modal to close
+    document.getElementById("imageModal").addEventListener("click", function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Search functionality
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+        searchText = e.target.value;
+        renderMenu();
+    });
+
+    // Category tabs functionality
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", function() {
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            this.classList.add("active");
+            currentCategory = this.getAttribute("data-cat");
+            renderMenu();
+        });
+    });
+
+    // Initial render
+    renderMenu();
+</script>
+</body>
+</html>
